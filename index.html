@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recomanador de Llibres</title>
+  <style>
+    body {
+      background-color: white;
+      color: black;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 1rem;
+      text-align: center;
+    }
+    h1 {
+      font-size: 1.8rem;
+      margin: 0.5rem 0;
+    }
+    p {
+      font-size: 1rem;
+      margin: 0.2rem 0;
+    }
+    img {
+      max-width: 90%;
+      height: auto;
+      margin: 1rem 0;
+      border-radius: 5px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    @media (min-width: 600px) {
+      h1 { font-size: 2.2rem; }
+      p { font-size: 1.1rem; }
+      img { max-width: 300px; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1 id="titol"></h1>
+  <p id="autor"></p>
+  <img id="portada" src="" alt="Portada del llibre">
+  
+  <script>
+    const llibres = [
+      { titol: "La vida quotidiana a la Barcelona de 1900", autor: "Teresa-M. Sala", data: "2004", portada: "https://static.fnac-static.com/multimedia/Images/ES/NR/2d/ea/11/1174061/1507-1/tsp20180216132231/La-Vida-Cotidiana-En-La-Barcelona-De-1900.jpg" },
+      { titol: "El fabricant de records", autor: "Martí Gironell", data: "2022", portada: "https://grup62cat.cdnstatics2.com/usuaris/libros/fotos/381/original/portada_el-fabricant-de-records_marti-gironell_202307101555.jpg" },
+      { titol: "La veu melodiosa", autor: "Montserrat Roig", data: "1987", portada: "https://www.escriptors.cat/sites/default/files/2019-02/3399veu.jpg" },
+      { titol: "La trena", autor: "Laetitia Colombain", data: "2017", portada: "https://m.media-amazon.com/images/I/71VqIvtYTtL.jpg" },
+      { titol: "La mascara de la hechizera", autor: "Victoria Holt", data: "1981", portada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJMABscPlYjvOpTK_6ONXAhA_IpOpJh7r9Pg&s" },
+      { titol: "La conjura de los necios", autor: "John Kennedy Toole", data: "1980", portada: "https://m.media-amazon.com/images/I/81JVawZI1tL._UF1000,1000_QL80_.jpg" },
+      { titol: "La carta", autor: "W. Somerset Maugham", data: "1927", portada: "https://edicionesinvisibles.com/sites/default/files/la_carta.jpg" },
+      { titol: "Ladrones de la infancia", autor: "Rodrigo Vescovi", data: "2002", portada: "https://m.media-amazon.com/images/I/41q4TmeWdxL.jpg" },
+      { titol: "El senyor de les mosques", autor: "William Golding", data: "1954", portada: "https://m.media-amazon.com/images/I/71PduHC+t2L.jpg" },
+      { titol: "El poema de la rosa als llavis", autor: "Joan Salvat-Papasseit", data: "1923", portada: "https://m.media-amazon.com/images/I/61ZFXdXa6NL._UF1000,1000_QL80_.jpg" },
+      { titol: "L’obra d’art en l’època de la seva reproductibilitat tècnica", autor: "Walter Benjamin", data: "1935", portada: "https://static.bookscovers.es/imagenes/9788418/978841893391.GIF" },
+      { titol: "Escritos de juventud", autor: "Andréi Tarkovski", data: "2015", portada: "https://abadaeditores.com/191-superlarge_default_2x/escritos-de-juventud-.jpg" },
+      { titol: "La societat de l’espectacle", autor: "Guy Debord", data: "1967", portada: "https://imagessl9.casadellibro.com/a/l/s5/29/9788481914429.webp" },
+      { titol: "La superbia", autor: "Jordi Grau Pere", data: "2020", portada: "https://www.fragmenta.cat/wp-content/uploads/2022/02/Assaig-63-Graupera-coberta-alta-resolucio--1274x2048.jpg" },
+      { titol: "La ira", autor: "Raül Garrigasait", data: "2020", portada: "https://www.fragmenta.cat/wp-content/uploads/2022/02/Assaig-64-Garrigasait-coberta-super-alta-resolucio-1274x2048.jpg" },
+      { titol: "La luxúria", autor: "Anna Punsoda", data: "2020", portada: "https://www.fragmenta.cat/wp-content/uploads/2022/02/Assaig-62-Punsoda-coberta-alta-resolucio-1274x2048.jpg" },
+      { titol: "La gola", autor: "Adrià Pujol Cruells", data: "2020", portada: "https://www.fragmenta.cat/wp-content/uploads/2022/02/coberta-en-alta-resoluciC3B3_1285564-1274x2048.jpg" },
+      { titol: "L’avarícia", autor: "Oriol Punsatí Murla", data: "2020", portada: "https://www.fragmenta.cat/wp-content/uploads/2022/02/coberta-en-alta-resoluciC3B3_1255288-1274x2048.jpg" },
+      { titol: "La mandra", autor: "Oriol Quintana", data: "2020", portada: "https://www.fragmenta.cat/wp-content/uploads/2022/02/coberta-en-alta-resoluciC3B3_1232422-1274x2048.jpg" },
+      { titol: "El dret a les coses belles", autor: "Juan Evaristo Valls Boix", data: "2025", portada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQWMRgcJgiiSf99GNwpMLaSB-2_nwN9VMg9_Q&s" },
+      { titol: "L’esperit de l’esperança", autor: "Byung-Chul Han", data: "2017", portada: "https://herdereditorial.com/media/catalog/product/cache/589551660642d66c0b99985c8be7f916/9/7/9788425451638_1.jpg" },
+      { titol: "Brujas, sapos y aquelarres", autor: "Pilar Pedraza", data: "2014", portada: "https://www.valdemar.com/wp-content/uploads/INT-025.jpg" },
+      { titol: "Primer ensayo sobre la población", autor: "Robert Malthus", data: "1798", portada: "https://www.alianzaeditorial.es/imagenes/libros/grande/9788491045458-primer-ensayo-sobre-la-poblacion.jpg" },
+      { titol: "Records d’una tremantinaire", autor: "Susan Calvo Boira", data: "Desconeguda", portada: "https://www.onallibres.cat/cdnassets/books/9788419565945_1_l.jpg" },
+      { titol: "La casa d’estiu", autor: "Masashi Matsuie", data: "2025", portada: "https://m.media-amazon.com/images/I/61XZGJrS4-L._UF1000,1000_QL80_.jpg" },
+      { titol: "Nunca fuimos modernos", autor: "Bruno Latour", data: "1991", portada: "https://imagenesal.bros.me/9789871220854.jpg" },
+      { titol: "Hotel Sweet Hotel", autor: "Roger Grasa", data: "Desconeguda", portada: "https://rogergrasas.com/wp-content/uploads/2025/05/HOTEL-book-01.jpg" },
+      { titol: "Barcelona, amor final", autor: "Joan Margarit", data: "2017", portada: "https://grup62cat.cdnstatics2.com/usuaris/libros/fotos/190/original/portada_barcelona-amor-final_joan-margarit_202102221734.jpg" },
+      { titol: "Aires del Montseny", autor: "Jacint Verdaguer", data: "1901", portada: "https://www.verdagueredicions.cat/wp-content/uploads/Coberta_Aires-del-Montseny-700x1091.jpg" },
+      { titol: "Historia de la homosexualidad femenina en Occidente", autor: "Francisco Vázquez Goya", data: "2023", portada: "https://traficantes.net/sites/default/files/styles/large/public/book_covers/9788413528359.gif?itok=tbMT0_ul" },
+      { titol: "La Bíblia. Antic Testament (Manga)", autor: "—", data: "2017", portada: "https://comicstores.es/imagenes_grandes/9788416/978841654090.JPG" },
+      { titol: "Brujas", autor: "Mona Chollet", data: "2018", portada: "https://m.media-amazon.com/images/I/A12trpE+oKL.jpg" },
+      { titol: "Paolo Sorrentino", autor: "Elios Mendita", data: "2022", portada: "https://www.catedra.com/imagenes/libros/grande/9788437644349-paolo-sorrentino.jpg" },
+      { titol: "Maus", autor: "Art Spiegelman", data: "1986", portada: "https://m.media-amazon.com/images/I/91BunGBDdZL.jpg" },
+      { titol: "Les fades", autor: "Sébastian Perez", data: "Desconeguda", portada: "https://www.llibreriaallots.com/es/imagenes/9788447/978844794899.JPG" },
+      { titol: "Mi último suspiro", autor: "Luis Buñuel", data: "1982", portada: "https://m.media-amazon.com/images/I/6103QrlSrwL._UF1000,1000_QL80_.jpg" },
+      { titol: "L’any del mico", autor: "Patti Smith", data: "2023", portada: "https://clubeditor.cat/wp-content/uploads/2020/06/9788473292535_LAnydelMico.jpg" }
+    ];
+
+    const aleatori = Math.floor(Math.random() * llibres.length);
+    const llibre = llibres[aleatori];
+
+    document.getElementById("titol").textContent = llibre.titol;
+    document.getElementById("autor").textContent = `${llibre.autor} — ${llibre.data}`;
+    document.getElementById("portada").src = llibre.portada;
+    document.getElementById("portada").alt = `Portada de ${llibre.titol}`;
+  </script>
+
+</body>
+</html>
